@@ -28,10 +28,10 @@ function E_aer = err_ecef2aer(x, y, z, P_ecef, lat0, lon0, alt0, options)
         options.angleUnitOut (1, 1) string = 'degrees'
     end
 
-    [xEast, yNorth, zUp] = cecef2enu(x, y, z, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
+    [xEast, yNorth, zUp] = cecef2enu(x, y, z, lat0, lon0, alt0, 'spheroid', options.spheroid);
 
-    P_enu = cov_ecef2enu(P_ecef, lat0, lon0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
+    P_enu = cov_ecef2enu(P_ecef, lat0, lon0, 'spheroid', options.spheroid);
 
-    E_aer = err_enu2aer(xEast, yNorth, zUp, P_enu, options, 'angleUnit', options.angleUnitOut);
+    E_aer = err_enu2aer(xEast, yNorth, zUp, P_enu, 'angleUnitOut', options.angleUnitOut);
 
 end

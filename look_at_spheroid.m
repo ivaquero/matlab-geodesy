@@ -35,30 +35,35 @@ function [lat, lon, rslant] = look_at_spheroid(lat0, lon0, alt0, az, tilt, optio
         otherwise , error('Incorrect Input Angle Unit!');
     end
 
-    a = spheroid.SemimajorAxis;
-    b = a;
-    c = spheroid.SemiminorAxis;
+    % ellipsoid semi-axes (equatorial axes are equal)
+    A = options.spheroid.SemimajorAxis;
+    C = options.spheroid.SemiminorAxis;
 
-    [e, n, u] = caer2enu(az, elev, 1., 'angleUnit', options.angleUnit); % fixed slope distance is 1 km
-    [u, v, w] = cenu2ecefv(e, n, u, lat0, lon0, 'angleUnit', options.angleUnit);
-    [x, y, z] = cgeodetic2ecef(lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
+    % unit sight-line direction: ENU -> ECEF
+    [eEast, nNorth, uUp] = caer2enu(az, elev, 1., 'angleUnit', options.angleUnit);
+    [dX, dY, dZ] = cenu2ecefv(eEast, nNorth, uUp, lat0, lon0, 'angleUnit', options.angleUnit);
 
-    value = -a .^ 2 .* b .^ 2 .* w .* z - a .^ 2 .* c .^ 2 .* v .* y - b .^ 2 .* c .^ 2 .* u .* x;
-    radical = a .^ 2 .* b .^ 2 .* w .^ 2 + a .^ 2 .* c .^ 2 .* v .^ 2 - a .^ 2 .* v .^ 2 .* z .^ 2 + 2 .* a .^ 2 .* v .* w .* y .* z - ...
-        a .^ 2 .* w .^ 2 .* y .^ 2 + b .^ 2 .* c .^ 2 .* u .^ 2 - b .^ 2 .* u .^ 2 .* z .^ 2 + 2 .* b .^ 2 .* u .* w .* x .* z - ...
-        b .^ 2 .* w .^ 2 .* x .^ 2 - c .^ 2 .* u .^ 2 .* y .^ 2 + 2 .* c .^ 2 .* u .* v .* x .* y - c .^ 2 .* v .^ 2 .* x .^ 2;
+    % observer position in ECEF
+    [x0, y0, z0] = cgeodetic2ecef(lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
 
-    magnitude = a .^ 2 .* b .^ 2 .* W .^ 2 + a .^ 2 .* c .^ 2 .* V .^ 2 + b .^ 2 .* c .^ 2 .* U .^ 2;
+    % intersect line P(t) = O + t * D with X^2/A^2 + Y^2/A^2 + Z^2/C^2 = 1
+    ia = 1 / A ^ 2;
+    ic = 1 / C ^ 2;
+    qa = ia * (dX .^ 2 + dY .^ 2) + ic * dZ .^ 2;
+    qb = 2 * (ia * (x0 .* dX + y0 .* dY) + ic * z0 .* dZ);
+    qc = ia * (x0 .^ 2 + y0 .^ 2) + ic * z0 .^ 2 - 1;
 
-    % when radical < 0 or d < 0, return nan
-    rslant = (value - a .* b .* c .* sqrt(radical)) ./ magnitude;
-    rslant(radical < 0 | d < 0) = nan; % dividing Line
+    disc = qb .^ 2 - 4 * qa .* qc;
+    rslant = (-qb - sqrt(max(disc, 0))) ./ (2 * qa);
 
-    x = x + rslant .* u;
-    y = y + rslant .* v;
-    z = z + rslant .* w;
+    % when there is no real intersection or the hit is behind the observer, return NaN
+    rslant(disc < 0 | rslant < 0) = NaN; % dividing line
+
+    x = x0 + rslant .* dX;
+    y = y0 + rslant .* dY;
+    z = z0 + rslant .* dZ;
 
     % altitude should be 0
-    [lat, lon, ~] = cecef2geodetic(x, y, z, 'angleUnitOut', options.angleUnitOut);
+    [lat, lon, ~] = cecef2geodetic(x, y, z, 'spheroid', options.spheroid, 'angleUnitOut', options.angleUnitOut);
 
 end

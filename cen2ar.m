@@ -1,14 +1,15 @@
 % Coordinate Transformation: EN ==> AR
 %
 % Syntax:
-%   varargout = cen2ar(xEast, yNorth)
+%   varargout = cen2ar(xEast, yNorth, options)
 %
 % Input:
-%   [xEast, yNorth]         Target's ENU coordinates in [m, m]
+%   [xEast, yNorth]         Target's ENU horizontal coordinates in [m, m]
 %   options.angleUnitOut    Output's angle unit in 'degrees' (default) or 'radians'
 % Output:
-%   varargout               Target's spherical coordinates in [m, deg]
+%   varargout               Target's azimuth and horizontal range in [deg, m]
 % Attention:
+%   Azimuth is measured clockwise from true north (the y-axis).
 %
 
 function varargout = cen2ar(xEast, yNorth, options)
@@ -16,13 +17,13 @@ function varargout = cen2ar(xEast, yNorth, options)
     arguments
         xEast {mustBeReal}
         yNorth {mustBeReal}
-        options.angleUnit (1, 1) string = 'degrees'
+        options.angleUnitOut (1, 1) string = 'degrees'
     end
 
-    % slant range
-    rslant = sqrt(xEast ^ 2 + yNorth ^ 2 + zUp ^ 2);
-    % azimuth, true north is the y-axis
-    az = atan2d(xEast, yNorth);
+    % horizontal range
+    rng = hypot(xEast, yNorth);
+    % azimuth, true north is the y-axis, clockwise, wrapped to [0, 2*pi)
+    az = mod(atan2(xEast, yNorth), 2 * pi);
 
     switch options.angleUnitOut
         case 'degrees'
@@ -32,10 +33,10 @@ function varargout = cen2ar(xEast, yNorth, options)
     end
 
     if nargout == 1
-        varargout{1} = [az, rslant];
+        varargout{1} = [az, rng];
     elseif nargout == 2
         varargout{1} = az;
-        varargout{3} = rslant;
+        varargout{2} = rng;
     else
         error('Invalid Number of Output Arguments');
     end

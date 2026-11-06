@@ -30,11 +30,11 @@ function varargout = cgeodetic2ecef(lat, lon, alt, options)
         otherwise , error('Incorrect Input Angle Unit!');
     end
 
-    % 参考椭球属性
+    % reference ellipsoid properties
     N = get_normal_radius(lat, 'spheroid', options.spheroid);
     e2 = options.spheroid.Eccentricity2;
 
-    % 变换矩阵
+    % transformation to ECEF
     x = (N + alt) .* cos(lat) .* cos(lon);
     y = (N + alt) .* cos(lat) .* sin(lon);
     z = (N * (1 - e2) + alt) .* sin(lat);

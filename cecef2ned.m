@@ -23,7 +23,6 @@ function varargout = cecef2ned(x, y, z, lat0, lon0, alt0, options)
         alt0 {mustBeReal}
         options.spheroid (1, 1) refEllipsoid = refEllipsoid('wgs84', 'm')
         options.angleUnit (1, 1) string = 'degrees'
-        options.rotateOnly (1, 1) string = 'false'
     end
 
     [yEast, xNorth, zUp] = cecef2enu(x, y, z, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);

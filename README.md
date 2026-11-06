@@ -50,7 +50,7 @@ In the toolbox, the meaning of function parameters is as follows
 |   lat, lon, alt    | required |  target's geodetic coordinates   |           deg, deg, m            |
 |  lat0, lon0, alt0  | required | reference's geodetic coordinates |           deg, deg, m            |
 |  az, elev, rslant  | required |  target's spherical coordinates  |          azdeg, deg, m           |
-|      spheroid      | optional |    reference ellipsoid model     |   'wgs84' (default) or 'grs80'   |
+|      spheroid      | optional |    reference ellipsoid model     | 'wgs84' (default), 'grs80' or 'cgcs2000' |
 |     angleUnit      | optional |        input's angle unit        | 'degrees' (default) or 'radians' |
 |    angleUnitOut    | optional |       output's angle unit        | 'degrees' (default) or 'radians' |
 
@@ -75,7 +75,7 @@ In the toolbox, the function calling syntax is as follows
   - Geodetic to ENU
     - `[xEast, yNorth, zUp] = cgeodetic2enu(lat, lon, alt, lat0, lon0, alt0, spheroid, angleUnit)`
   - AER to Geodetic
-    - `[lat, lon, alt] = caer2ecef(az, elev, rslant, lat0, lon0, alt0, spheroid, angleUnit)`
+    - `[lat, lon, alt] = caer2geodetic(az, elev, rslant, lat0, lon0, alt0, spheroid, angleUnit)`
   - Geodetic to AER
     - `[az, elev, rslant] = cgeodetic2aer(lat, lon, alt, lat0, lon0, alt0, spheroid, angleUnitOut)`
   - ECEF to AER

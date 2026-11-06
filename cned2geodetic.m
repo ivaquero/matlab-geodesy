@@ -29,14 +29,14 @@ function varargout = cned2geodetic(xNorth, yEast, zDown, lat0, lon0, alt0, optio
     end
 
     [x, y, z] = cenu2ecef(yEast, xNorth, -zDown, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
-    geodetic = cecef2geodetic(x, y, z, options, 'angleUnitOut', options.angleUnitOut);
+    [lat, lon, alt] = cecef2geodetic(x, y, z, 'spheroid', options.spheroid, 'angleUnitOut', options.angleUnitOut);
 
     if nargout == 1
-        varargout{1} = geodetic;
+        varargout{1} = [lat, lon, alt];
     elseif nargout == 3
-        varargout{1} = geodetic(1);
-        varargout{2} = geodetic(2);
-        varargout{3} = geodetic(3);
+        varargout{1} = lat;
+        varargout{2} = lon;
+        varargout{3} = alt;
     else
         error('Invalid Number of Output Arguments');
     end

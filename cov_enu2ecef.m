@@ -22,7 +22,7 @@ function P_ecef = cov_enu2ecef(P_enu, lat0, lon0, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    M_enu2ecef = covm_enu2ecef(lat0, lon0, options);
+    M_enu2ecef = covm_enu2ecef(lat0, lon0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
 
     P_ecef = M_enu2ecef * P_enu * M_enu2ecef';
 end

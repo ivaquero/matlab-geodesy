@@ -17,17 +17,17 @@ function varargout = cned2aer(xNorth, yEast, zDown, options)
         xNorth {mustBeReal}
         yEast {mustBeReal}
         zDown {mustBeReal}
-        options.angleUnit (1, 1) string = 'degrees'
+        options.angleUnitOut (1, 1) string = 'degrees'
     end
 
-    aer = cenu2aer(yEast, xNorth, -zDown, 'angleUnitOut', options.angleUnitOut);
+    [az, elev, rslant] = cenu2aer(yEast, xNorth, -zDown, 'angleUnitOut', options.angleUnitOut);
 
     if nargout == 1
-        varargout{1} = aer;
+        varargout{1} = [az, elev, rslant];
     elseif nargout == 3
-        varargout{1} = aer(1);
-        varargout{2} = aer(2);
-        varargout{3} = aer(3);
+        varargout{1} = az;
+        varargout{2} = elev;
+        varargout{3} = rslant;
     else
         error('Invalid Number of Output Arguments');
     end

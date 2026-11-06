@@ -23,14 +23,14 @@ function varargout = cned2ecefv(uNorth, vEast, wDown, lat0, lon0, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    uvw = cenu2ecefv(vEast, uNorth, -wDown, lat0, lon0, 'angleUnit', options.angleUnit);
+    [x, y, z] = cenu2ecefv(vEast, uNorth, -wDown, lat0, lon0, 'angleUnit', options.angleUnit);
 
     if nargout == 1
-        varargout{1} = uvw;
+        varargout{1} = [x, y, z];
     elseif nargout == 3
-        varargout{1} = uvw(1);
-        varargout{2} = uvw(2);
-        varargout{3} = uvw(3);
+        varargout{1} = x;
+        varargout{2} = y;
+        varargout{3} = z;
     else
         error('Invalid Number of Output Arguments');
     end

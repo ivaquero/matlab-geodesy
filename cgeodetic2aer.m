@@ -29,14 +29,14 @@ function varargout = cgeodetic2aer(lat, lon, alt, lat0, lon0, alt0, options)
     end
 
     [xEast, yNorth, zUp] = cgeodetic2enu(lat, lon, alt, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
-    aer = cenu2aer(xEast, yNorth, zUp, 'angleUnitOut', options.angleUnitOut);
+    [az, elev, rslant] = cenu2aer(xEast, yNorth, zUp, 'angleUnitOut', options.angleUnitOut);
 
     if nargout == 1
-        varargout{1} = aer;
+        varargout{1} = [az, elev, rslant];
     elseif nargout == 3
-        varargout{1} = aer(1);
-        varargout{2} = aer(2);
-        varargout{3} = aer(3);
+        varargout{1} = az;
+        varargout{2} = elev;
+        varargout{3} = rslant;
     else
         error('Invalid Number of Output Arguments');
     end

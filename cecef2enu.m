@@ -32,14 +32,14 @@ function varargout = cecef2enu(x, y, z, lat0, lon0, alt0, options)
     dy = y - y0;
     dz = z - z0;
 
-    enu = cecef2enuv(dx, dy, dz, lat0, lon0, 'angleUnit', options.angleUnit);
+    [east, north, up] = cecef2enuv(dx, dy, dz, lat0, lon0, 'angleUnit', options.angleUnit);
 
     if nargout == 1
-        varargout{1} = enu;
+        varargout{1} = [east, north, up];
     elseif nargout == 3
-        varargout{1} = enu(1);
-        varargout{2} = enu(2);
-        varargout{3} = enu(3);
+        varargout{1} = east;
+        varargout{2} = north;
+        varargout{3} = up;
     else
         error('Invalid Number of Output Arguments');
     end

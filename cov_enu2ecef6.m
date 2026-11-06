@@ -23,7 +23,7 @@ function varargout = cov_enu2ecef6(P_enu, lat0, lon0, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    M_enu2ecef = covm_enu2ecef(lat0, lon0, options);
+    M_enu2ecef = covm_enu2ecef(lat0, lon0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
 
     P_ecef(1:3, 1:3) = M_enu2ecef * P_enu(1:3, 1:3) * M_enu2ecef';
     P_ecef(1:3, 4:6) = M_enu2ecef * P_enu(1:3, 4:6) * M_enu2ecef';

@@ -12,7 +12,7 @@
 
 classdef refEllipsoid
 
-    properties
+    properties (SetAccess = private)
         EPSG
         Name
         LengthUnit
