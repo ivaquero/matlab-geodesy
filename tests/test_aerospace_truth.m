@@ -5,7 +5,7 @@ function results = test_aerospace_truth()
 %   or its helper chain:
 %     * analytic cardinal-direction angles (unedv2euler),
 %     * exact rotation matrices at cardinal angles (rlaunch2vel, renu2rfc),
-%     * MATLAB core enu2aer / geodetic2ecef (toolbox/shared/geodesy),
+%     * Mapping Toolbox enu2aer / geodetic2ecef reference values,
 %     * independently constructed rotation matrices from first principles.
 %
 %   This closes the gap left by round-trip-only checks: a pair of mutually
@@ -78,9 +78,13 @@ function results = test_aerospace_truth()
     lat0 = 31.6775; lon0 = 116.7559; alt0 = 72.4;
     launch = [120; -340; 55];
     vLaunch = [800; 1500; 200];
-    aWgs = 6378137; invF = 298.257223563;
-    fWgs = 1 / invF; ecc = sqrt(fWgs * (2 - fWgs));
-    [exRef, eyRef, ezRef] = geodetic2ecef([aWgs, ecc], lat0, lon0, alt0, 'degrees');
+    % Ellipsoid object form is stable across releases; the numeric [a, ecc]
+    % shorthand is rejected in newer releases (R2026b). oblateSpheroid ships
+    % with base MATLAB and needs no Mapping Toolbox license.
+    sphWgs = oblateSpheroid;
+    sphWgs.SemimajorAxis = 6378137;
+    sphWgs.InverseFlattening = 298.257223563;
+    [exRef, eyRef, ezRef] = geodetic2ecef(sphWgs, lat0, lon0, alt0, 'degrees');
     ecefRef = [exRef; eyRef; ezRef];
     % Analytic attitude from the velocity vector (no call to unedv2euler).
     yawRef   = atan2(vLaunch(1), vLaunch(2));

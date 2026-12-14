@@ -3,8 +3,8 @@ function results = test_coverage()
 %   RESULTS = TEST_COVERAGE() covers the NED family, 6-/7-dimensional
 %   covariance transforms, quaternion primitives, the normal-radius helper,
 %   and the two remaining aerospace entry points. Where possible the reference
-%   is a MATLAB core geodesy function (toolbox/shared/geodesy) or an analytic
-%   identity, not another toolbox function under test.
+%   is a Mapping Toolbox geodesic function or an analytic identity, not another
+%   toolbox function under test.
 %
 %   See also TEST_REGRESSION, TEST_AEROSPACE_TRUTH, ACCURACY.
 
@@ -16,7 +16,7 @@ function results = test_coverage()
     lat0 = 31.67749919; lon0 = 116.75590625; alt0 = 72.4121;
     lat = 31.635400994; lon = 116.701204066; alt = 464.799;
 
-    % MATLAB core spheroid: no Mapping Toolbox license required.
+    % Mapping Toolbox ellipsoid, used only as external ground truth.
     sph = oblateSpheroid;
     sph.SemimajorAxis = 6378137;
     sph.InverseFlattening = 298.257223563;
@@ -101,7 +101,6 @@ function results = test_coverage()
     results = add(results, 'cover quat_prod identity left', near(qp, [0.3 0.4 0.5 0.6], 1e-12));
 
     %% ===== normal radius (analytic at equator and pole) =====
-    aW = 6378137; bW = aW * (1 - 1 / 298.257223563);
     refW = refEllipsoid('wgs84', 'm');
     rnEq = get_normal_radius(0);
     rnPol = get_normal_radius(pi / 2);
@@ -113,7 +112,7 @@ function results = test_coverage()
     launch = [120; -340; 55];
     AT = deg2rad(30); BT = deg2rad(20); LT = deg2rad(40);
     Rref = roty(pi / 2 + AT) * rotx(-BT) * rotz(pi / 2 - LT);
-    [ex0, ey0, ez0] = geodetic2ecef([aW, sqrt((1 - bW^2/aW^2))], lat0, lon0, alt0, 'degrees');
+    [ex0, ey0, ez0] = geodetic2ecef(sph, lat0, lon0, alt0, 'degrees');
     pRef = Rref * launch + [ex0; ey0; ez0];
     % In radians mode the reference geodetic coordinates are radians too.
     pGot = claunch2ecef(launch, AT, BT, LT, deg2rad(lat0), deg2rad(lon0), alt0, 'angleUnit', 'radians');
