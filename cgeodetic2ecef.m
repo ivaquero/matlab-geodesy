@@ -22,13 +22,8 @@ function varargout = cgeodetic2ecef(lat, lon, alt, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            lat = deg2rad(lat);
-            lon = deg2rad(lon);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        lat = angleUnitApply(options.angleUnit, lat, 'in');
+        lon = angleUnitApply(options.angleUnit, lon, 'in');
 
     % reference ellipsoid properties
     N = get_normal_radius(lat, 'spheroid', options.spheroid);
@@ -39,14 +34,6 @@ function varargout = cgeodetic2ecef(lat, lon, alt, options)
     y = (N + alt) .* cos(lat) .* sin(lon);
     z = (N * (1 - e2) + alt) .* sin(lat);
 
-    if nargout == 1
-        varargout{1} = [x, y, z];
-    elseif nargout == 3
-        varargout{1} = x;
-        varargout{2} = y;
-        varargout{3} = z;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [x, y, z], x, y, z);
 
 end

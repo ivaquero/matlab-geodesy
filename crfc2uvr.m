@@ -32,14 +32,6 @@ function varargout = crfc2uvr(rfc)
 
     uvr = [u, v, rslant];
 
-    if nargout == 1
-        varargout{1} = uvr;
-    elseif nargout == 3
-        varargout{1} = u;
-        varargout{2} = v;
-        varargout{3} = rslant;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, uvr, u, v, rslant);
 
 end

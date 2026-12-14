@@ -1,4 +1,5 @@
 % Coordinate Transformation: Platform ==> Antenna
+% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
 %
 % Syntax:
 %   varargout = cplatform2ant(platform, az0, elev0, rslant0, options)
@@ -37,14 +38,6 @@ function varargout = cplatform2ant(platform, az0, elev0, rslant0, options)
 
     [azant, elevant, rslantant] = cenu2aer(platform(1), platform(2), platform(3), 'angleUnitOut', options.angleUnitOut);
 
-    if nargout == 1
-        varargout{1} = [azant, elevant, rslantant];
-    elseif nargout == 3
-        varargout{1} = azant;
-        varargout{2} = elevant;
-        varargout{3} = rslantant;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [azant, elevant, rslantant], azant, elevant, rslantant);
 
 end

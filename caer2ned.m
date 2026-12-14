@@ -23,14 +23,6 @@ function varargout = caer2ned(az, elev, rslant, options)
     [yEast, xNorth, zUp] = caer2enu(az, elev, rslant, 'angleUnit', options.angleUnit);
     zDown = -zUp;
 
-    if nargout == 1
-        varargout{1} = [xNorth, yEast, zDown];
-    elseif nargout == 3
-        varargout{1} = xNorth;
-        varargout{2} = yEast;
-        varargout{3} = zDown;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [xNorth, yEast, zDown], xNorth, yEast, zDown);
 
 end

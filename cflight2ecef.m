@@ -27,15 +27,10 @@ function varargout = cflight2ecef(r, lat, lon, v_radial, chi, gamma, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            lat = deg2rad(lat);
-            lon = deg2rad(lon);
-            chi = deg2rad(chi);
-            gamma = deg2rad(gamma);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        lat = angleUnitApply(options.angleUnit, lat, 'in');
+        lon = angleUnitApply(options.angleUnit, lon, 'in');
+        chi = angleUnitApply(options.angleUnit, chi, 'in');
+        gamma = angleUnitApply(options.angleUnit, gamma, 'in');
 
     % ECEF coordinates
     x = r .* cos(lat) .* cos(lon);

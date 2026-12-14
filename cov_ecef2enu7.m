@@ -37,14 +37,6 @@ function varargout = cov_ecef2enu7(P_ecef, lat0, lon0, options)
     P_enu(4:6, 7) = M_ecef2enu * P_ecef(4:6, 7);
     P_enu(7, 7) = P_ecef(7, 7);
 
-    if nargout == 1
-        varargout{1} = P_enu;
-    elseif nargout == 3
-        varargout{1} = P_enu(1:3, 1:3);
-        varargout{2} = P_enu(4:6, 4:6);
-        varargout{3} = P_enu(7, 7);
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, P_enu, P_enu(1:3, 1:3), P_enu(4:6, 4:6), P_enu(7, 7));
 
 end

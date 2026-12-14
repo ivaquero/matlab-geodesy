@@ -20,13 +20,8 @@ function M_enu2ecef = covm_enu2ecef(lat, lon, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            lat = deg2rad(lat);
-            lon = deg2rad(lon);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        lat = angleUnitApply(options.angleUnit, lat, 'in');
+        lon = angleUnitApply(options.angleUnit, lon, 'in');
 
     M_enu2ecef = [ ...
                       -sin(lon), -sin(lat) * cos(lon), cos(lat) * cos(lon); ...

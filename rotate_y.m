@@ -17,12 +17,7 @@ function Ry = rotate_y(beta, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            beta = deg2rad(beta);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        beta = angleUnitApply(options.angleUnit, beta, 'in');
 
     Ry = [ ...
               cos(beta), 0, -sin(beta); ...

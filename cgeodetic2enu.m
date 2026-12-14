@@ -35,14 +35,6 @@ function varargout = cgeodetic2enu(lat, lon, alt, lat0, lon0, alt0, options)
 
     [east, north, up] = cecef2enuv(dx, dy, dz, lat0, lon0, 'angleUnit', options.angleUnit);
 
-    if nargout == 1
-        varargout{1} = [east, north, up];
-    elseif nargout == 3
-        varargout{1} = east;
-        varargout{2} = north;
-        varargout{3} = up;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [east, north, up], east, north, up);
 
 end

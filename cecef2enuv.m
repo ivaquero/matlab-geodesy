@@ -23,13 +23,8 @@ function varargout = cecef2enuv(u, v, w, lat0, lon0, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            lat0 = deg2rad(lat0);
-            lon0 = deg2rad(lon0);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        lat0 = angleUnitApply(options.angleUnit, lat0, 'in');
+        lon0 = angleUnitApply(options.angleUnit, lon0, 'in');
 
     cosPhi = cos(lat0);
     sinPhi = sin(lat0);
@@ -41,14 +36,6 @@ function varargout = cecef2enuv(u, v, w, lat0, lon0, options)
     wUp = cosPhi .* t + sinPhi .* w;
     vNorth = -sinPhi .* t + cosPhi .* w;
 
-    if nargout == 1
-        varargout{1} = [uEast, vNorth, wUp];
-    elseif nargout == 3
-        varargout{1} = uEast;
-        varargout{2} = vNorth;
-        varargout{3} = wUp;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [uEast, vNorth, wUp], uEast, vNorth, wUp);
 
 end

@@ -1,4 +1,5 @@
 % Coordinate Transformation: RFC ==> Antenna
+% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
 %
 % Syntax:
 %   varargout = crfc2ant(front, az0, elev0, rslant0, options)
@@ -38,14 +39,6 @@ function varargout = crfc2ant(front, az0, elev0, rslant0, options)
     enu = renu2rfc(az0, elev0, 'angleUnit', options.angleUnit)' * front;
     [azant, elevant, rslantant] = cenu2aer(enu(1), enu(2), enu(3), 'angleUnitOut', options.angleUnitOut);
 
-    if nargout == 1
-        varargout{1} = [azant, elevant, rslantant];
-    elseif nargout == 3
-        varargout{1} = azant;
-        varargout{2} = elevant;
-        varargout{3} = rslantant;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [azant, elevant, rslantant], azant, elevant, rslantant);
 
 end

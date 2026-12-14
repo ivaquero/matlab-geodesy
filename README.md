@@ -71,38 +71,44 @@ In the toolbox, the meaning of function parameters is as follows
 |   lat, lon, alt    | required |  target's geodetic coordinates   |           deg, deg, m            |
 |  lat0, lon0, alt0  | required | reference's geodetic coordinates |           deg, deg, m            |
 |  az, elev, rslant  | required |  target's spherical coordinates  |          azdeg, deg, m           |
-|      spheroid      | optional |    reference ellipsoid model     | 'wgs84' (default), 'grs80' or 'cgcs2000' |
-|     angleUnit      | optional |        input's angle unit        | 'degrees' (default) or 'radians' |
-|    angleUnitOut    | optional |       output's angle unit        | 'degrees' (default) or 'radians' |
+|   options.spheroid    | optional |   `refEllipsoid` object; default `refEllipsoid('wgs84','m')` | `'wgs84'`, `'grs80'`, `'cgcs2000'` (passed to the constructor) |
+|    options.angleUnit    | optional |        input's angle unit        | `'degrees'` (default) or `'radians'` |
+|   options.angleUnitOut  | optional |       output's angle unit        | `'degrees'` (default) or `'radians'` |
 
-In the toolbox, the function calling syntax is as follows
+> All optional arguments are MATLAB name-value options (R2019b+ `arguments`
+> block), **not** positional parameters. `spheroid` is a `refEllipsoid` object;
+> construct it first with `refEllipsoid('wgs84', 'm')`. The `'wgs84'` / `'grs80'`
+> values in the old table described the constructor's `name` argument, not a
+> direct option value.
+
+In the toolbox, the function calling syntax is as follows (all 12 signatures verified against source):
 
 - No reference point position information required
   - ECEF to Geodetic
-    - `[lat, lon, alt] = cecef2geodetic(X, Y, Z, angleUnitOut)`
+    - `[lat, lon, alt] = cecef2geodetic(X, Y, Z, 'angleUnitOut', 'degrees')`
   - Geodetic to ECEF
-    - `[X, Y, Z] = cgeodetic2ecef(lat, lon, alt, angleUnit)`
+    - `[X, Y, Z] = cgeodetic2ecef(lat, lon, alt, 'angleUnit', 'degrees')`
   - ENU to AER
-    - `[az, elev, rslant] = cenu2aer(xEast, yNorth, zUp, angleUnitOut)`
+    - `[az, elev, rslant] = cenu2aer(xEast, yNorth, zUp, 'angleUnitOut', 'degrees')`
   - AER to ENU
-    - `[xEast, yNorth, zUp] = caer2enu(az, elev, rslant, angleUnit)`
+    - `[xEast, yNorth, zUp] = caer2enu(az, elev, rslant, 'angleUnit', 'degrees')`
 - Reference point position information required
   - ECEF to ENU
-    - `[xEast, yNorth, zUp] = cecef2enu(X, Y, Z, lat0, lon0, alt0, spheroid, angleUnit)`
+    - `[xEast, yNorth, zUp] = cecef2enu(X, Y, Z, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnit', 'degrees')`
   - ENU to ECEF
-    - `[X, Y, Z] = cenu2ecef(xEast, yNorth, zUp, lat0, lon0, alt0, spheroid, angleUnit)`
+    - `[X, Y, Z] = cenu2ecef(xEast, yNorth, zUp, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnit', 'degrees')`
   - ENU to Geodetic
-    - `[lat, lon, alt] = cenu2geodetic(xEast, yNorth, zUp, lat0, lon0, alt0, spheroid, angleUnitOut)`
+    - `[lat, lon, alt] = cenu2geodetic(xEast, yNorth, zUp, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnitOut', 'degrees')`
   - Geodetic to ENU
-    - `[xEast, yNorth, zUp] = cgeodetic2enu(lat, lon, alt, lat0, lon0, alt0, spheroid, angleUnit)`
+    - `[xEast, yNorth, zUp] = cgeodetic2enu(lat, lon, alt, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnit', 'degrees')`
   - AER to Geodetic
-    - `[lat, lon, alt] = caer2geodetic(az, elev, rslant, lat0, lon0, alt0, spheroid, angleUnit)`
+    - `[lat, lon, alt] = caer2geodetic(az, elev, rslant, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnit', 'degrees')`
   - Geodetic to AER
-    - `[az, elev, rslant] = cgeodetic2aer(lat, lon, alt, lat0, lon0, alt0, spheroid, angleUnitOut)`
+    - `[az, elev, rslant] = cgeodetic2aer(lat, lon, alt, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnitOut', 'degrees')`
   - ECEF to AER
-    - `[az, elev, rslant] = cecef2aer(X, Y, Z, lat0, lon0, alt0, spheroid, angleUnitOut)`
+    - `[az, elev, rslant] = cecef2aer(X, Y, Z, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnitOut', 'degrees')`
   - AER to ECEF
-    - `[X, Y, Z] = caer2ecef(az, elev, rslant, lat0, lon0, alt0, spheroid, angleUnit)`
+    - `[X, Y, Z] = caer2ecef(az, elev, rslant, lat0, lon0, alt0, 'spheroid', refEllipsoid('wgs84','m'), 'angleUnit', 'degrees')`
 
 ### Aerospace extension functions
 
@@ -129,6 +135,32 @@ The aerospace functions use the core geodetic layer (`refEllipsoid`,
 `cenu2aer`, `caer2ecef`, `cen2ar`). Both layers are now shipped in this
 repository, so no sibling toolbox needs to be added to the path. The ECI
 functions additionally depend on the MATLAB Aerospace Toolbox.
+
+`config/earth.json` holds two physical constants (`mu`, Earth's gravitational
+parameter, and `omega`, Earth's rotation rate) as a placeholder carried over
+from the sibling toolbox. **No function currently reads this file** — the ECI
+transforms obtain these values from the Aerospace Toolbox instead. It is kept
+for provenance only; do not expect editing it to affect any computation.
+
+## Maturity
+
+Functions fall into two tiers. This distinction matters when deciding whether a
+result can be trusted as a measurement rather than as a self-consistent demo.
+
+| Tier | Functions | Validation |
+| :-- | :-- | :-- |
+| **Verified** — reference ellipsoid model, coordinate conversions, quaternion/attitude, rotations, units, covariance/error propagation | `refEllipsoid`, all `c*` core conversions, `q*`, `quat_*`, `rotate_*`, `u*`, `cov_*`, `err_*`, `get_*` | Formulas checked against Mapping Toolbox in `test/accuracy.m`; round-trip assertions in `test/test_regression.m`; no external ground truth for covariance/error helpers (Jacobian form only) |
+| **Reconstructed** — semantics inferred from the schema; round-trip self-consistency only | `claunch2body`, `claunch2vel`, `cvel2launch`, `unedv2euler`, `rlaunch2vel`, `cant2rfc`, `crfc2ant`, `cant2platform`, `cplatform2ant` | Self-consistency checks in `test/test_regression.m` only; no independent ground-truth constants. Each source file carries a `STATUS: RECONSTRUCTED` marker on line 2. |
+
+A third group — `cecef2flight`, `cflight2ecef`, `cecef2eci`, `ceci2ecef`,
+`caer2eci`, `ceci2aer`, `cgps2aer`, `look_at_spheroid`, `cen2ar`,
+`err_enu2aer`, `err_ecef2aer` — was repaired from previously broken stubs and
+now passes round-trip checks, but likewise has no external ground-truth
+assertion. Treat them as verified-in-form, not calibrated-in-value.
+
+Do not use a Reconstructed function to produce authoritative numerical output
+without supplying an independent definition of its intended frame semantics.
+See Known limitations below for the specific assumptions made.
 
 ## Known limitations
 

@@ -21,13 +21,8 @@ function enu2rfc = renu2rfc(az0, elev0, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            az0 = deg2rad(az0);
-            elev0 = deg2rad(elev0);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        az0 = angleUnitApply(options.angleUnit, az0, 'in');
+        elev0 = angleUnitApply(options.angleUnit, elev0, 'in');
 
     enu2rfc = [ ...
                    -cos(az0), sin(az0), 0; ...

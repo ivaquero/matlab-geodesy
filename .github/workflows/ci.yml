@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MATLAB
+        uses: mathworks/matlab-action@v2
+        with:
+          # Optional toolboxes are auto-skipped by the suite when unavailable;
+          # ECI checks run only when the Aerospace Toolbox is present.
+          release: latest
+
+      - name: Run regression suite
+        run: |
+          matlab -batch "addpath(pwd); addpath(fullfile(pwd,'test')); test_regression"
+
+      - name: Verify package surface
+        run: |
+          matlab -batch "addpath(pwd); txt = help('Contents'); assert(~isempty(strfind(txt, 'cgeodetic2ecef')), 'Contents.m missing function index'); fprintf('Contents.m indexes the public API\n')"

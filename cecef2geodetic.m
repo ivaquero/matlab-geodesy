@@ -77,14 +77,6 @@ function varargout = cecef2geodetic(x, y, z, options)
     N = a ./ sqrt(1 - e2 * sinphi .^ 2);
     alt = rho .* cosphi + (z + e2 * N .* sinphi) .* sinphi - N;
 
-    if nargout == 1
-        varargout{1} = [lat, lon, alt];
-    elseif nargout == 3
-        varargout{1} = lat;
-        varargout{2} = lon;
-        varargout{3} = alt;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [lat, lon, alt], lat, lon, alt);
 
 end

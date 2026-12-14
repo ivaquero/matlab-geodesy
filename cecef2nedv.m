@@ -25,14 +25,6 @@ function varargout = cecef2nedv(u, v, w, lat0, lon0, options)
     [vEast, uNorth, wUp] = cecef2enuv(u, v, w, lat0, lon0, 'angleUnit', options.angleUnit);
     wDown = -wUp;
 
-    if nargout == 1
-        varargout{1} = [uNorth, vEast, wDown];
-    elseif nargout == 3
-        varargout{1} = uNorth;
-        varargout{2} = vEast;
-        varargout{3} = wDown;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [uNorth, vEast, wDown], uNorth, vEast, wDown);
 
 end

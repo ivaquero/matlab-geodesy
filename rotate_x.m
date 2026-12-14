@@ -17,12 +17,7 @@ function Rx = rotate_x(alpha, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            alpha = deg2rad(alpha);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        alpha = angleUnitApply(options.angleUnit, alpha, 'in');
 
     Rx = [ ...
               1, 0, 0; ...

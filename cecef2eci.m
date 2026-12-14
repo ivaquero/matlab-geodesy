@@ -26,14 +26,6 @@ function varargout = cecef2eci(utc, x, y, z)
     % Convert into ECI
     eci = rotate_z(gst, 'angleUnit', 'radians').' * [x, y, z].';
 
-    if nargout == 1
-        varargout{1} = eci;
-    elseif nargout == 3
-        varargout{1} = eci(1, :);
-        varargout{2} = eci(2, :);
-        varargout{3} = eci(3, :);
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, eci, eci(1, :), eci(2, :), eci(3, :));
 
 end

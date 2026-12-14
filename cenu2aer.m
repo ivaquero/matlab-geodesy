@@ -33,22 +33,9 @@ function varargout = cenu2aer(xEast, yNorth, zUp, options)
     % azimuth
     az = mod(atan2(xEast, yNorth), 2 * pi);
 
-    switch options.angleUnitOut
-        case 'degrees'
-            az = rad2deg(az);
-            elev = rad2deg(elev);
-        case 'radians'
-        otherwise , error('Incorrect Output Angle Unit!');
-    end
+        az = angleUnitApply(options.angleUnitOut, az, 'out');
+        elev = angleUnitApply(options.angleUnitOut, elev, 'out');
 
-    if nargout == 1
-        varargout{1} = [az, elev, rslant];
-    elseif nargout == 3
-        varargout{1} = az;
-        varargout{2} = elev;
-        varargout{3} = rslant;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [az, elev, rslant], az, elev, rslant);
 
 end

@@ -35,14 +35,6 @@ function varargout = cenu2ecef(xEast, yNorth, zUp, lat0, lon0, alt0, options)
     y = y0 + dy;
     z = z0 + dz;
 
-    if nargout == 1
-        varargout{1} = [x, y, z];
-    elseif nargout == 3
-        varargout{1} = x;
-        varargout{2} = y;
-        varargout{3} = z;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [x, y, z], x, y, z);
 
 end

@@ -1,4 +1,5 @@
 % Coordinate Transformation: Launch ==> Velocity
+% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
 %
 % Syntax:
 %   varargout = claunch2vel(launch, launch_vel, lift, side_force, lat0, lon0, alt0, options)
@@ -48,14 +49,6 @@ function varargout = claunch2vel(launch, launch_vel, lift, side_force, lat0, lon
     ECEF_g = [ex; ey; ez];
     velocity = launch2vel * (launch + ECEF_g);
 
-    if nargout == 1
-        varargout{1} = velocity;
-    elseif nargout == 3
-        varargout{1} = velocity(1);
-        varargout{2} = velocity(2);
-        varargout{3} = velocity(3);
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, velocity, velocity(1), velocity(2), velocity(3));
 
 end

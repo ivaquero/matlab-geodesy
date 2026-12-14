@@ -26,12 +26,7 @@ function Height = get_h_by_er(elev, rslant, alt0, options)
     % equivalent Earth radius (m)
     Rt = Rmean * 4/3;
 
-    switch options.angleUnit
-        case 'degrees'
-            elev = deg2rad(elev);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        elev = angleUnitApply(options.angleUnit, elev, 'in');
 
     Height = (rslant .* sin(elev)) + (rslant .* rslant ./ (2 * Rt)) + alt0;
 end

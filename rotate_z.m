@@ -17,12 +17,7 @@ function Rz = rotate_z(gamma, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            gamma = deg2rad(gamma);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        gamma = angleUnitApply(options.angleUnit, gamma, 'in');
 
     Rz = [ ...
               cos(gamma), sin(gamma), 0; ...

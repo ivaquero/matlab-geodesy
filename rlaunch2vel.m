@@ -1,4 +1,5 @@
 % Rotation Matrix: Launch/Ground ==> Velocity
+% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
 %
 % Syntax:
 %   launch2vel = rlaunch2vel(roll, pitch, yaw, options)

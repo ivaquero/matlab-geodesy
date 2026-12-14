@@ -27,14 +27,6 @@ function varargout = crfc2enu(rfc, az0, elev0, options)
 
     enu = cenu2rfc' * rfc;
 
-    if nargout == 1
-        varargout{1} = enu;
-    elseif nargout == 3
-        varargout{1} = enu(1);
-        varargout{2} = enu(2);
-        varargout{3} = enu(3);
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, enu, enu(1), enu(2), enu(3));
 
 end

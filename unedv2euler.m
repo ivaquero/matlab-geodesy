@@ -1,4 +1,5 @@
 % Euler Angles From A Velocity Vector (Launch/Ground Frame)
+% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
 %
 % Syntax:
 %   [roll, pitch, yaw] = unedv2euler(vel, options)

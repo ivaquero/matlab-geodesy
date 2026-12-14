@@ -35,12 +35,7 @@ function E_aer = err_enu2aer(xEast, yNorth, zUp, P_enu, options)
     P_aer = M_enu2aer * P_enu * M_enu2aer';
     E_aer = sqrt(diag(P_aer));
 
-    switch options.angleUnitOut
-        case 'degrees'
-            E_aer(1) = rad2deg(E_aer(1));
-            E_aer(2) = rad2deg(E_aer(2));
-        case 'radians'
-        otherwise , error('Incorrect Output Angle Unit!');
-    end
+        E_aer(1) = angleUnitApply(options.angleUnitOut, E_aer(1), 'out');
+        E_aer(2) = angleUnitApply(options.angleUnitOut, E_aer(2), 'out');
 
 end

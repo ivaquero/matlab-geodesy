@@ -20,27 +20,14 @@ function varargout = caer2enu(az, elev, rslant, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-    switch options.angleUnit
-        case 'degrees'
-            az = deg2rad(az);
-            elev = deg2rad(elev);
-        case 'radians'
-        otherwise , error('Incorrect Input Angle Unit!');
-    end
+        az = angleUnitApply(options.angleUnit, az, 'in');
+        elev = angleUnitApply(options.angleUnit, elev, 'in');
 
     zUp = rslant .* sin(elev);
     r = rslant .* cos(elev);
     xEast = r .* sin(az);
     yNorth = r .* cos(az);
 
-    if nargout == 1
-        varargout{1} = [xEast, yNorth, zUp];
-    elseif nargout == 3
-        varargout{1} = xEast;
-        varargout{2} = yNorth;
-        varargout{3} = zUp;
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, [xEast, yNorth, zUp], xEast, yNorth, zUp);
 
 end

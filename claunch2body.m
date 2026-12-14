@@ -1,4 +1,5 @@
 % Coordinate Transformation: Launch ==> Body
+% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
 %
 % Syntax:
 %   varargout = claunch2body(launch, launch_vel, lat0, lon0, alt0, options)
@@ -47,14 +48,6 @@ function varargout = claunch2body(launch, launch_vel, lat0, lon0, alt0, options)
     ECEF_g = [ex; ey; ez];
     body = launch2body * (launch + ECEF_g);
 
-    if nargout == 1
-        varargout{1} = body;
-    elseif nargout == 3
-        varargout{1} = body(1);
-        varargout{2} = body(2);
-        varargout{3} = body(3);
-    else
-        error('Invalid Number of Output Arguments');
-    end
+    [varargout{1:nargout}] = packOutputs(nargout, body, body(1), body(2), body(3));
 
 end
