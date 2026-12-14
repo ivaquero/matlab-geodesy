@@ -12,9 +12,10 @@ antenna/platform/RFC projections). The extension previously lived in the sibling
   inertial transforms (`cecef2eci`, `ceci2ecef`, `caer2eci`, `ceci2aer`), which
   call `siderealTime` and `juliandate`. The corresponding checks in
   `tests/test_regression.m` are skipped when it is unavailable.
-- MATLAB Mapping Toolbox — not required. The accuracy comparison in
-  `tests/accuracy.m` uses the core geodesy functions in `toolbox/shared/geodesy`
-  and the `oblateSpheroid` class, both shipped with base MATLAB.
+- MATLAB Mapping Toolbox — required only by the reference-based test suites
+  (`tests/accuracy.m`, `tests/test_coverage.m`, `tests/test_aerospace_truth.m`),
+  which use its geodesic functions as independent ground truth. It is not needed
+  to call the toolbox functions themselves. CI installs and auto-licenses it.
 
 > Some machines may not be able to display UTF-8 characters due to backward configuration. Please use an advanced editor to open and view the original file.
 
@@ -72,12 +73,11 @@ Function testing uses a combination of the following two methods
   geodetic assertions plus aerospace extension checks. ECI checks are conditional
   on the Aerospace Toolbox.
 - External-value comparison (`tests/accuracy.m`): all 12 core conversions are
-  checked against MATLAB core geodesy reference functions
-  (`toolbox/shared/geodesy`) using a WGS84 `oblateSpheroid`. No Mapping Toolbox
-  license is required.
+  checked against Mapping Toolbox geodesic functions using WGS84 ellipsoid
+  parameters. CI installs and auto-licenses Mapping Toolbox for this suite.
 - Independent ground truth for reconstruction (`tests/test_aerospace_truth.m`):
   20 assertions on the nine reconstructed aerospace functions, built from analytic
-  cardinal angles/rotation matrices and MATLAB core geodesy functions. None of the
+  cardinal angles/rotation matrices and Mapping Toolbox geodesic functions. None of the
   reconstructed functions or their helper chain is used as a reference, so a pair
   of mutually consistent but equally wrong implementations cannot pass.
 - Coverage completion (`tests/test_coverage.m`): 20 assertions for the NED family,

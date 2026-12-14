@@ -14,9 +14,12 @@ jobs:
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v3
         with:
-          # Optional toolboxes are auto-skipped by the suite when unavailable;
-          # ECI checks run only when the Aerospace Toolbox is present.
           release: latest
+          # accuracy, test_coverage and test_aerospace_truth use Mapping Toolbox
+          # geodesy functions as independent ground truth. Public repositories
+          # are auto-licensed for this product. Aerospace Toolbox is optional;
+          # its checks are skipped when unavailable.
+          products: Mapping_Toolbox
 
       # Public projects are auto-licensed only by the official Run MATLAB
       # actions, so execute every check through run-command rather than a raw
