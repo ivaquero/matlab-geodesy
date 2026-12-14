@@ -1,7 +1,7 @@
 % COORDINATE TRANSFORMATION TOOLBOX  Version 1.1
 %
 % Geodetic coordinate transformations with an integrated aerospace extension.
-% Run `test/test_regression` for the self-contained regression suite.
+% Run `tests/test_regression` for the self-contained regression suite.
 % See README.md for full documentation and maturity tiers.
 %
 % Core coordinate transformations

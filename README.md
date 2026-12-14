@@ -11,9 +11,10 @@ antenna/platform/RFC projections). The extension previously lived in the sibling
 - MATLAB Aerospace Toolbox — optional; required only by the Earth-centered
   inertial transforms (`cecef2eci`, `ceci2ecef`, `caer2eci`, `ceci2aer`), which
   call `siderealTime` and `juliandate`. The corresponding checks in
-  `test/test_regression.m` are skipped when it is unavailable.
-- MATLAB Mapping Toolbox — optional; required only by the accuracy comparison
-  in `test/accuracy.m`.
+  `tests/test_regression.m` are skipped when it is unavailable.
+- MATLAB Mapping Toolbox — not required. The accuracy comparison in
+  `tests/accuracy.m` uses the core geodesy functions in `toolbox/shared/geodesy`
+  and the `oblateSpheroid` class, both shipped with base MATLAB.
 
 > Some machines may not be able to display UTF-8 characters due to backward configuration. Please use an advanced editor to open and view the original file.
 
@@ -48,17 +49,26 @@ Its main design principles are as follows
 
 Function testing uses a combination of the following two methods
 
-- Self-contained regression / round-trip checks (`test/test_regression.m`): no
-  Mapping Toolbox dependency; core geodetic assertions plus aerospace extension
-  checks. ECI checks are conditional on the Aerospace Toolbox.
-- Comparison with MATLAB Mapping toolbox results (comparison precision):
-  `test/test.m` and `test/accuracy.m`.
+- Self-contained regression / round-trip checks (`tests/test_regression.m`): core
+  geodetic assertions plus aerospace extension checks. ECI checks are conditional
+  on the Aerospace Toolbox.
+- External-value comparison (`tests/accuracy.m`): all 12 core conversions are
+  checked against MATLAB core geodesy reference functions
+  (`toolbox/shared/geodesy`) using a WGS84 `oblateSpheroid`. No Mapping Toolbox
+  license is required.
 
-Specific operations are to open `test/test_regression.m` or `test/test.m` with
-MATLAB, click `Editor` -> click `Run`. From a shell, the regression suite can be
-run with `matlab -batch "addpath('.'); test/test_regression"`.
+Both entry points are automated in CI (`.github/workflows/ci.yml`). From a shell:
 
-After testing, the accuracy of the transformation functions in the current toolbox is > 96%
+- `matlab -batch "addpath('.'); addpath('tests'); test_regression"`
+- `matlab -batch "addpath('.'); addpath('tests'); accuracy"`
+
+`tests/accuracy.m` is a function returning `[tf, results]`; it raises an error
+when any comparison fails, so a regression can no longer pass silently.
+`tests/test.m` and `tests/test_angle.m` apply an element-wise `abs()` relative-error
+check with tolerance 1e-6. Under that tolerance all 12 comparisons pass with
+relative error below 1e-6, i.e. accuracy better than 99.9999% (the earlier
+"> 96%" figure was a conservative lower bound). The aerospace extension is
+covered only by self-consistency checks, not by external ground truth.
 
 ## Function List
 
@@ -149,8 +159,8 @@ result can be trusted as a measurement rather than as a self-consistent demo.
 
 | Tier | Functions | Validation |
 | :-- | :-- | :-- |
-| **Verified** — reference ellipsoid model, coordinate conversions, quaternion/attitude, rotations, units, covariance/error propagation | `refEllipsoid`, all `c*` core conversions, `q*`, `quat_*`, `rotate_*`, `u*`, `cov_*`, `err_*`, `get_*` | Formulas checked against Mapping Toolbox in `test/accuracy.m`; round-trip assertions in `test/test_regression.m`; no external ground truth for covariance/error helpers (Jacobian form only) |
-| **Reconstructed** — semantics inferred from the schema; round-trip self-consistency only | `claunch2body`, `claunch2vel`, `cvel2launch`, `unedv2euler`, `rlaunch2vel`, `cant2rfc`, `crfc2ant`, `cant2platform`, `cplatform2ant` | Self-consistency checks in `test/test_regression.m` only; no independent ground-truth constants. Each source file carries a `STATUS: RECONSTRUCTED` marker on line 2. |
+| **Verified** — reference ellipsoid model, coordinate conversions, quaternion/attitude, rotations, units, covariance/error propagation | `refEllipsoid`, all `c*` core conversions, `q*`, `quat_*`, `rotate_*`, `u*`, `cov_*`, `err_*`, `get_*` | Formulas checked against MATLAB core geodesy in `tests/accuracy.m` (asserting, CI-enforced); round-trip assertions in `tests/test_regression.m`; no external ground truth for covariance/error helpers (Jacobian form only) |
+| **Reconstructed** — semantics inferred from the schema; round-trip self-consistency only | `claunch2body`, `claunch2vel`, `cvel2launch`, `unedv2euler`, `rlaunch2vel`, `cant2rfc`, `crfc2ant`, `cant2platform`, `cplatform2ant` | Self-consistency checks in `tests/test_regression.m` only; no independent ground-truth constants. Each source file carries a `STATUS: RECONSTRUCTED` marker on line 2. |
 
 A third group — `cecef2flight`, `cflight2ecef`, `cecef2eci`, `ceci2ecef`,
 `caer2eci`, `ceci2aer`, `cgps2aer`, `look_at_spheroid`, `cen2ar`,
@@ -189,5 +199,5 @@ makes a few explicit assumptions. Review these before relying on the results:
   the code both use `R_x(B_T)`.
 
 All of the above are exercised by round-trip self-checks in
-`test/test_regression.m` (self-consistency only — no external ground-truth
+`tests/test_regression.m` (self-consistency only — no external ground-truth
 constants are asserted).

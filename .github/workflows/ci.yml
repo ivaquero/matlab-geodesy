@@ -20,7 +20,11 @@ jobs:
 
       - name: Run regression suite
         run: |
-          matlab -batch "addpath(pwd); addpath(fullfile(pwd,'test')); test_regression"
+          matlab -batch "addpath(pwd); addpath(fullfile(pwd,'tests')); test_regression"
+
+      - name: Accuracy comparison with MATLAB core geodesy
+        run: |
+          matlab -batch "addpath(pwd); addpath(fullfile(pwd,'tests')); tf = accuracy(); assert(tf, 'Accuracy comparison failed'); fprintf('Accuracy comparison passed\n')"
 
       - name: Verify package surface
         run: |
