@@ -1,12 +1,4 @@
-exe
-data
-debug
-release
-Makefile
-*.Debug
-*.Release
-*.user
-*.autosave
+.DS_Store
+.workbuddy
 *.zip
 *.pdf
-.DS_Store
