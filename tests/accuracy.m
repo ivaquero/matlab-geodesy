@@ -16,7 +16,7 @@ function [tf, results] = accuracy()
 
     % Resolve paths from this file, never from the current working folder.
     here = fileparts(mfilename('fullpath'));
-    addpath(fileparts(here));   % toolbox root
+    addpath(genpath(fileparts(here)));   % toolbox root + module subfolders
     addpath(here);              % test helpers
 
     if exist('oblateSpheroid', 'file') ~= 2 || exist('geodetic2ecef', 'file') ~= 2

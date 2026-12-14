@@ -10,7 +10,9 @@ function test_regression()
 % crfc2ant / cplatform2ant) were reconstructed from the schema
 % (docs/geodesyx.drawio.png), the runnable inverse cbody2launch, renu2rfc and the
 % toolbox's spherical convention. Their round trips below are self-consistency
-% checks only -- no external ground-truth constants are asserted.
+% checks; in addition, test_aerospace_truth asserts 20 external ground-truth
+% checks using MATLAB core geodesy functions and analytic rotation matrices,
+% so a mutually consistent but equally wrong pair can no longer pass.
 
     tolCoord = 1e-4;    % meters
     tolAng   = 1e-7;    % degrees
@@ -216,6 +218,18 @@ function test_regression()
     [cx, cy, cz] = caer2enu(s(1), s(2), s(3));
     s2 = cplatform2ant([cx; cy; cz], az0, el0, rs0);
     chk('antenna->platform->antenna round trip', max(abs(s2 - s)) < 1e-6);
+
+    % --- external ground truth for all nine reconstructed functions ---
+    truth = test_aerospace_truth();
+    for k = 1:numel(truth)
+        chk(truth(k).name, truth(k).passed);
+    end
+
+    % --- coverage suite for the remaining untested functions ---
+    cover = test_coverage();
+    for k = 1:numel(cover)
+        chk(cover(k).name, cover(k).passed);
+    end
 
     fprintf('\nAEROSPACE EXTENSION: %d passed, %d failed\n', npass, nfail);
     if nfail > 0

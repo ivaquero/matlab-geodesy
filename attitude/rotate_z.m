@@ -17,7 +17,7 @@ function Rz = rotate_z(gamma, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-        gamma = angleUnitApply(options.angleUnit, gamma, 'in');
+        gamma = internal.angleUnitApply(options.angleUnit, gamma, 'in');
 
     Rz = [ ...
               cos(gamma), sin(gamma), 0; ...

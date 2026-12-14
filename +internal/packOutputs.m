@@ -7,7 +7,7 @@ function varargout = packOutputs(nout, combined, a, b, c)
 %   This helper removes the duplicated nargout boilerplate from the 40
 %   conversion functions whose result is a 3-component tuple. Callers must
 %   forward NARGOUT explicitly:
-%       [varargout{1:nargout}] = packOutputs(nargout, [x, y, z], x, y, z);
+%       [varargout{1:nargout}] = internal.packOutputs(nargout, [x, y, z], x, y, z);
 %
 %   See also ANGLEUNITAPPLY.
 

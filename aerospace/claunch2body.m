@@ -1,5 +1,5 @@
 % Coordinate Transformation: Launch ==> Body
-% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
+% STATUS: RECONSTRUCTED semantics pinned by tests/test_aerospace_truth.m (20 external benchmarks); historical original definition unavailable.
 %
 % Syntax:
 %   varargout = claunch2body(launch, launch_vel, lat0, lon0, alt0, options)
@@ -48,6 +48,6 @@ function varargout = claunch2body(launch, launch_vel, lat0, lon0, alt0, options)
     ECEF_g = [ex; ey; ez];
     body = launch2body * (launch + ECEF_g);
 
-    [varargout{1:nargout}] = packOutputs(nargout, body, body(1), body(2), body(3));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, body, body(1), body(2), body(3));
 
 end

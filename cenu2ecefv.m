@@ -23,8 +23,8 @@ function varargout = cenu2ecefv(uEast, vNorth, wUp, lat0, lon0, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-        lat0 = angleUnitApply(options.angleUnit, lat0, 'in');
-        lon0 = angleUnitApply(options.angleUnit, lon0, 'in');
+        lat0 = internal.angleUnitApply(options.angleUnit, lat0, 'in');
+        lon0 = internal.angleUnitApply(options.angleUnit, lon0, 'in');
 
     cosPhi = cos(lat0);
     sinPhi = sin(lat0);
@@ -36,6 +36,6 @@ function varargout = cenu2ecefv(uEast, vNorth, wUp, lat0, lon0, options)
     u = cosLambda .* t - sinLambda .* uEast;
     v = sinLambda .* t + cosLambda .* uEast;
 
-    [varargout{1:nargout}] = packOutputs(nargout, [u, v, w], u, v, w);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [u, v, w], u, v, w);
 
 end

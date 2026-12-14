@@ -35,6 +35,6 @@ function varargout = cgeodetic2enu(lat, lon, alt, lat0, lon0, alt0, options)
 
     [east, north, up] = cecef2enuv(dx, dy, dz, lat0, lon0, 'angleUnit', options.angleUnit);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [east, north, up], east, north, up);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [east, north, up], east, north, up);
 
 end

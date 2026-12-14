@@ -32,6 +32,6 @@ function varargout = caer2geodetic(az, elev, rslant, lat0, lon0, alt0, options)
     [x, y, z] = cenu2ecef(xEast, yNorth, zUp, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
     [lat, lon, alt] = cecef2geodetic(x, y, z, 'spheroid', options.spheroid, 'angleUnitOut', options.angleUnitOut);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [lat, lon, alt], lat, lon, alt);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [lat, lon, alt], lat, lon, alt);
 
 end

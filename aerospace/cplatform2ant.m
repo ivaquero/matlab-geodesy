@@ -1,5 +1,5 @@
 % Coordinate Transformation: Platform ==> Antenna
-% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
+% STATUS: RECONSTRUCTED semantics pinned by tests/test_aerospace_truth.m (20 external benchmarks); historical original definition unavailable.
 %
 % Syntax:
 %   varargout = cplatform2ant(platform, az0, elev0, rslant0, options)
@@ -38,6 +38,6 @@ function varargout = cplatform2ant(platform, az0, elev0, rslant0, options)
 
     [azant, elevant, rslantant] = cenu2aer(platform(1), platform(2), platform(3), 'angleUnitOut', options.angleUnitOut);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [azant, elevant, rslantant], azant, elevant, rslantant);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [azant, elevant, rslantant], azant, elevant, rslantant);
 
 end

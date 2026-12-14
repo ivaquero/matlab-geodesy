@@ -1,5 +1,5 @@
 % Rotation Matrix: Launch/Ground ==> Velocity
-% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
+% STATUS: RECONSTRUCTED semantics pinned by tests/test_aerospace_truth.m (20 external benchmarks); historical original definition unavailable.
 %
 % Syntax:
 %   launch2vel = rlaunch2vel(roll, pitch, yaw, options)

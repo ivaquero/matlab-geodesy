@@ -20,8 +20,8 @@ function varargout = ceci2aer(utc, x_eci, y_eci, z_eci, lat0, lon0, alt0, option
     arguments
         utc datetime
         x_eci {mustBeReal}
-        y_eci {mustBeReal, mustBeEqualSize(x_eci, y_eci)}
-        z_eci {mustBeReal, mustBeEqualSize(x_eci, z_eci)}
+        y_eci {mustBeReal, internal.mustBeEqualSize(x_eci, y_eci)}
+        z_eci {mustBeReal, internal.mustBeEqualSize(x_eci, z_eci)}
         lat0 {mustBeReal}
         lon0 {mustBeReal}
         alt0 {mustBeReal}
@@ -33,6 +33,6 @@ function varargout = ceci2aer(utc, x_eci, y_eci, z_eci, lat0, lon0, alt0, option
     [x_eci, y_eci, z_eci] = ceci2ecef(utc, x_eci, y_eci, z_eci);
     [az, elev, rslant] = cecef2aer(x_eci, y_eci, z_eci, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnitOut', options.angleUnitOut);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [az, elev, rslant], az, elev, rslant);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [az, elev, rslant], az, elev, rslant);
 
 end

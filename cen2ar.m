@@ -25,7 +25,7 @@ function varargout = cen2ar(xEast, yNorth, options)
     % azimuth, true north is the y-axis, clockwise, wrapped to [0, 2*pi)
     az = mod(atan2(xEast, yNorth), 2 * pi);
 
-        az = angleUnitApply(options.angleUnitOut, az, 'out');
+        az = internal.angleUnitApply(options.angleUnitOut, az, 'out');
 
     if nargout == 1
         varargout{1} = [az, rng];

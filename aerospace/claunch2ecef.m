@@ -41,6 +41,6 @@ function varargout = claunch2ecef(launch, A_T, B_T, L_T, lat0, lon0, alt0, optio
     ECEF_g = [ex; ey; ez];
     ecef = rlaunch2ecef * launch + ECEF_g;
 
-    [varargout{1:nargout}] = packOutputs(nargout, ecef, ecef(1), ecef(2), ecef(3));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, ecef, ecef(1), ecef(2), ecef(3));
 
 end

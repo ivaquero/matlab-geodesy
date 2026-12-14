@@ -1,5 +1,5 @@
 % Coordinate Transformation: Launch ==> Velocity
-% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
+% STATUS: RECONSTRUCTED semantics pinned by tests/test_aerospace_truth.m (20 external benchmarks); historical original definition unavailable.
 %
 % Syntax:
 %   varargout = claunch2vel(launch, launch_vel, lift, side_force, lat0, lon0, alt0, options)
@@ -49,6 +49,6 @@ function varargout = claunch2vel(launch, launch_vel, lift, side_force, lat0, lon
     ECEF_g = [ex; ey; ez];
     velocity = launch2vel * (launch + ECEF_g);
 
-    [varargout{1:nargout}] = packOutputs(nargout, velocity, velocity(1), velocity(2), velocity(3));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, velocity, velocity(1), velocity(2), velocity(3));
 
 end

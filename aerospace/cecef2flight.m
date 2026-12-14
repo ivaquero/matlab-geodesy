@@ -44,10 +44,10 @@ function varargout = cecef2flight(x, y, z, vx, vy, vz, options)
     chi = mod(atan2(ve, vn), 2 * pi);
     gamma = asin(vu / v_radial);
 
-        lat = angleUnitApply(options.angleUnitOut, lat, 'out');
-        lon = angleUnitApply(options.angleUnitOut, lon, 'out');
-        chi = angleUnitApply(options.angleUnitOut, chi, 'out');
-        gamma = angleUnitApply(options.angleUnitOut, gamma, 'out');
+        lat = internal.angleUnitApply(options.angleUnitOut, lat, 'out');
+        lon = internal.angleUnitApply(options.angleUnitOut, lon, 'out');
+        chi = internal.angleUnitApply(options.angleUnitOut, chi, 'out');
+        gamma = internal.angleUnitApply(options.angleUnitOut, gamma, 'out');
 
     if nargout == 1
         varargout{1} = [r, lat, lon, v_radial, chi, gamma];

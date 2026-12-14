@@ -36,6 +36,6 @@ function varargout = cov_enu2ecef7(P_enu, lat0, lon0, options)
     P_ecef(4:6, 7) = M_enu2ecef * P_enu(4:6, 7);
     P_ecef(7, 7) = P_enu(7, 7);
 
-    [varargout{1:nargout}] = packOutputs(nargout, P_ecef, P_ecef(1:3, 1:3), P_ecef(4:6, 4:6), P_ecef(7, 7));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, P_ecef, P_ecef(1:3, 1:3), P_ecef(4:6, 4:6), P_ecef(7, 7));
 
 end

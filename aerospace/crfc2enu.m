@@ -27,6 +27,6 @@ function varargout = crfc2enu(rfc, az0, elev0, options)
 
     enu = cenu2rfc' * rfc;
 
-    [varargout{1:nargout}] = packOutputs(nargout, enu, enu(1), enu(2), enu(3));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, enu, enu(1), enu(2), enu(3));
 
 end

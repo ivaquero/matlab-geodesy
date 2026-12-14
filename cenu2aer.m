@@ -33,9 +33,9 @@ function varargout = cenu2aer(xEast, yNorth, zUp, options)
     % azimuth
     az = mod(atan2(xEast, yNorth), 2 * pi);
 
-        az = angleUnitApply(options.angleUnitOut, az, 'out');
-        elev = angleUnitApply(options.angleUnitOut, elev, 'out');
+        az = internal.angleUnitApply(options.angleUnitOut, az, 'out');
+        elev = internal.angleUnitApply(options.angleUnitOut, elev, 'out');
 
-    [varargout{1:nargout}] = packOutputs(nargout, [az, elev, rslant], az, elev, rslant);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [az, elev, rslant], az, elev, rslant);
 
 end

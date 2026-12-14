@@ -30,6 +30,6 @@ function varargout = caer2ecef(az, elev, rslant, lat0, lon0, alt0, options)
     % ECEF coordinates: origin + offset
     [x, y, z] = cenu2ecef(xeast, ynorth, zup, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [x, y, z], x, y, z);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [x, y, z], x, y, z);
 
 end

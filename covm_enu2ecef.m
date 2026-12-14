@@ -20,8 +20,8 @@ function M_enu2ecef = covm_enu2ecef(lat, lon, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-        lat = angleUnitApply(options.angleUnit, lat, 'in');
-        lon = angleUnitApply(options.angleUnit, lon, 'in');
+        lat = internal.angleUnitApply(options.angleUnit, lat, 'in');
+        lon = internal.angleUnitApply(options.angleUnit, lon, 'in');
 
     M_enu2ecef = [ ...
                       -sin(lon), -sin(lat) * cos(lon), cos(lat) * cos(lon); ...

@@ -32,6 +32,6 @@ function varargout = crfc2uvr(rfc)
 
     uvr = [u, v, rslant];
 
-    [varargout{1:nargout}] = packOutputs(nargout, uvr, u, v, rslant);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, uvr, u, v, rslant);
 
 end

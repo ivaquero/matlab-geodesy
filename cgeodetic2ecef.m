@@ -22,8 +22,8 @@ function varargout = cgeodetic2ecef(lat, lon, alt, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-        lat = angleUnitApply(options.angleUnit, lat, 'in');
-        lon = angleUnitApply(options.angleUnit, lon, 'in');
+        lat = internal.angleUnitApply(options.angleUnit, lat, 'in');
+        lon = internal.angleUnitApply(options.angleUnit, lon, 'in');
 
     % reference ellipsoid properties
     N = get_normal_radius(lat, 'spheroid', options.spheroid);
@@ -34,6 +34,6 @@ function varargout = cgeodetic2ecef(lat, lon, alt, options)
     y = (N + alt) .* cos(lat) .* sin(lon);
     z = (N * (1 - e2) + alt) .* sin(lat);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [x, y, z], x, y, z);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [x, y, z], x, y, z);
 
 end

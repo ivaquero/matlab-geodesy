@@ -16,8 +16,8 @@ function varargout = ceci2ecef(utc, x_eci, y_eci, z_eci)
     arguments
         utc datetime
         x_eci {mustBeReal}
-        y_eci {mustBeReal, mustBeEqualSize(x_eci, y_eci)}
-        z_eci {mustBeReal, mustBeEqualSize(x_eci, z_eci)}
+        y_eci {mustBeReal, internal.mustBeEqualSize(x_eci, y_eci)}
+        z_eci {mustBeReal, internal.mustBeEqualSize(x_eci, z_eci)}
     end
 
     % Greenwich hour angles (radians)
@@ -25,6 +25,6 @@ function varargout = ceci2ecef(utc, x_eci, y_eci, z_eci)
 
     ecef = rotate_z(gst, 'angleUnit', 'radians') * [x_eci, y_eci, z_eci].';
 
-    [varargout{1:nargout}] = packOutputs(nargout, ecef, ecef(1, :), ecef(2, :), ecef(3, :));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, ecef, ecef(1, :), ecef(2, :), ecef(3, :));
 
 end

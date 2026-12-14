@@ -28,6 +28,6 @@ function varargout = cned2ecef(xNorth, yEast, zDown, lat0, lon0, alt0, options)
 
     [x, y, z] = cenu2ecef(yEast, xNorth, -zDown, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [x, y, z], x, y, z);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [x, y, z], x, y, z);
 
 end

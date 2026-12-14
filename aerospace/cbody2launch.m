@@ -38,6 +38,6 @@ function varargout = cbody2launch(body, angles, lat0, lon0, alt0, options)
     ECEF_g = [ex; ey; ez];
     launch = launch2body' * body - ECEF_g;
 
-    [varargout{1:nargout}] = packOutputs(nargout, launch, launch(1), launch(2), launch(3));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, launch, launch(1), launch(2), launch(3));
 
 end

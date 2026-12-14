@@ -35,7 +35,7 @@ function E_aer = err_enu2aer(xEast, yNorth, zUp, P_enu, options)
     P_aer = M_enu2aer * P_enu * M_enu2aer';
     E_aer = sqrt(diag(P_aer));
 
-        E_aer(1) = angleUnitApply(options.angleUnitOut, E_aer(1), 'out');
-        E_aer(2) = angleUnitApply(options.angleUnitOut, E_aer(2), 'out');
+        E_aer(1) = internal.angleUnitApply(options.angleUnitOut, E_aer(1), 'out');
+        E_aer(2) = internal.angleUnitApply(options.angleUnitOut, E_aer(2), 'out');
 
 end

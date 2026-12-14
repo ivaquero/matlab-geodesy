@@ -77,6 +77,6 @@ function varargout = cecef2geodetic(x, y, z, options)
     N = a ./ sqrt(1 - e2 * sinphi .^ 2);
     alt = rho .* cosphi + (z + e2 * N .* sinphi) .* sinphi - N;
 
-    [varargout{1:nargout}] = packOutputs(nargout, [lat, lon, alt], lat, lon, alt);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [lat, lon, alt], lat, lon, alt);
 
 end

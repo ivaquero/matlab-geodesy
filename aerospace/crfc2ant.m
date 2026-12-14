@@ -1,5 +1,5 @@
 % Coordinate Transformation: RFC ==> Antenna
-% STATUS: RECONSTRUCTED - verified for self-consistency only; no external ground truth.
+% STATUS: RECONSTRUCTED semantics pinned by tests/test_aerospace_truth.m (20 external benchmarks); historical original definition unavailable.
 %
 % Syntax:
 %   varargout = crfc2ant(front, az0, elev0, rslant0, options)
@@ -39,6 +39,6 @@ function varargout = crfc2ant(front, az0, elev0, rslant0, options)
     enu = renu2rfc(az0, elev0, 'angleUnit', options.angleUnit)' * front;
     [azant, elevant, rslantant] = cenu2aer(enu(1), enu(2), enu(3), 'angleUnitOut', options.angleUnitOut);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [azant, elevant, rslantant], azant, elevant, rslantant);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [azant, elevant, rslantant], azant, elevant, rslantant);
 
 end

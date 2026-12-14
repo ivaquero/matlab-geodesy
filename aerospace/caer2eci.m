@@ -32,6 +32,6 @@ function varargout = caer2eci(utc, az, elev, rslant, lat0, lon0, alt0, options)
     [x, y, z] = caer2ecef(az, elev, rslant, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
     eci = cecef2eci(utc, x, y, z);
 
-    [varargout{1:nargout}] = packOutputs(nargout, eci, eci(1, :), eci(2, :), eci(3, :));
+    [varargout{1:nargout}] = internal.packOutputs(nargout, eci, eci(1, :), eci(2, :), eci(3, :));
 
 end

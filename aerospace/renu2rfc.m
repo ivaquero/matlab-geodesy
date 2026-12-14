@@ -21,8 +21,8 @@ function enu2rfc = renu2rfc(az0, elev0, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-        az0 = angleUnitApply(options.angleUnit, az0, 'in');
-        elev0 = angleUnitApply(options.angleUnit, elev0, 'in');
+        az0 = internal.angleUnitApply(options.angleUnit, az0, 'in');
+        elev0 = internal.angleUnitApply(options.angleUnit, elev0, 'in');
 
     enu2rfc = [ ...
                    -cos(az0), sin(az0), 0; ...

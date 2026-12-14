@@ -29,6 +29,6 @@ function varargout = cgeodetic2ned(lat, lon, alt, lat0, lon0, alt0, options)
     [yEast, xNorth, zUp] = cgeodetic2enu(lat, lon, alt, lat0, lon0, alt0, 'spheroid', options.spheroid, 'angleUnit', options.angleUnit);
     zDown = -zUp;
 
-    [varargout{1:nargout}] = packOutputs(nargout, [xNorth, yEast, zDown], xNorth, yEast, zDown);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [xNorth, yEast, zDown], xNorth, yEast, zDown);
 
 end

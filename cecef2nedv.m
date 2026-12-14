@@ -25,6 +25,6 @@ function varargout = cecef2nedv(u, v, w, lat0, lon0, options)
     [vEast, uNorth, wUp] = cecef2enuv(u, v, w, lat0, lon0, 'angleUnit', options.angleUnit);
     wDown = -wUp;
 
-    [varargout{1:nargout}] = packOutputs(nargout, [uNorth, vEast, wDown], uNorth, vEast, wDown);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [uNorth, vEast, wDown], uNorth, vEast, wDown);
 
 end

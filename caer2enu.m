@@ -20,14 +20,14 @@ function varargout = caer2enu(az, elev, rslant, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-        az = angleUnitApply(options.angleUnit, az, 'in');
-        elev = angleUnitApply(options.angleUnit, elev, 'in');
+        az = internal.angleUnitApply(options.angleUnit, az, 'in');
+        elev = internal.angleUnitApply(options.angleUnit, elev, 'in');
 
     zUp = rslant .* sin(elev);
     r = rslant .* cos(elev);
     xEast = r .* sin(az);
     yNorth = r .* cos(az);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [xEast, yNorth, zUp], xEast, yNorth, zUp);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [xEast, yNorth, zUp], xEast, yNorth, zUp);
 
 end

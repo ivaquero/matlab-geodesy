@@ -20,12 +20,12 @@ jobs:
 
       - name: Run regression suite
         run: |
-          matlab -batch "addpath(pwd); addpath(fullfile(pwd,'tests')); test_regression"
+          matlab -batch "addpath(genpath(pwd)); addpath(fullfile(pwd,'tests')); test_regression"
 
       - name: Accuracy comparison with MATLAB core geodesy
         run: |
-          matlab -batch "addpath(pwd); addpath(fullfile(pwd,'tests')); tf = accuracy(); assert(tf, 'Accuracy comparison failed'); fprintf('Accuracy comparison passed\n')"
+          matlab -batch "addpath(genpath(pwd)); addpath(fullfile(pwd,'tests')); tf = accuracy(); assert(tf, 'Accuracy comparison failed'); fprintf('Accuracy comparison passed\n')"
 
       - name: Verify package surface
         run: |
-          matlab -batch "addpath(pwd); txt = help('Contents'); assert(~isempty(strfind(txt, 'cgeodetic2ecef')), 'Contents.m missing function index'); fprintf('Contents.m indexes the public API\n')"
+          matlab -batch "addpath(genpath(pwd)); txt = help('Contents'); assert(~isempty(strfind(txt, 'cgeodetic2ecef')), 'Contents.m missing function index'); fprintf('Contents.m indexes the public API\n')"

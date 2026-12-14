@@ -17,7 +17,7 @@ function Rx = rotate_x(alpha, options)
         options.angleUnit (1, 1) string = 'degrees'
     end
 
-        alpha = angleUnitApply(options.angleUnit, alpha, 'in');
+        alpha = internal.angleUnitApply(options.angleUnit, alpha, 'in');
 
     Rx = [ ...
               1, 0, 0; ...

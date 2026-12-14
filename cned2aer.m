@@ -22,6 +22,6 @@ function varargout = cned2aer(xNorth, yEast, zDown, options)
 
     [az, elev, rslant] = cenu2aer(yEast, xNorth, -zDown, 'angleUnitOut', options.angleUnitOut);
 
-    [varargout{1:nargout}] = packOutputs(nargout, [az, elev, rslant], az, elev, rslant);
+    [varargout{1:nargout}] = internal.packOutputs(nargout, [az, elev, rslant], az, elev, rslant);
 
 end

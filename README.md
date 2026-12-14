@@ -18,6 +18,25 @@ antenna/platform/RFC projections). The extension previously lived in the sibling
 
 > Some machines may not be able to display UTF-8 characters due to backward configuration. Please use an advanced editor to open and view the original file.
 
+## Layout
+
+The public API stays flat in name — call `cecef2enu(...)`, not
+`aerospace.cecef2enu(...)`. Functions are grouped by directory for navigation:
+
+| Directory | Contents |
+| :-- | :-- |
+| toolbox root | Core coordinate transformations, covariance/error propagation, units and calculation helpers (39 `.m` files) |
+| `aerospace/` | Launch/body/velocity, flight, ECI, antenna/platform/RFC transforms (23 files) |
+| `attitude/` | Quaternion and rotation primitives (12 files) |
+| `@refEllipsoid/` | Reference ellipsoid class |
+| `+internal/` | Private helpers (`packOutputs`, `angleUnitApply`, `mustBeEqualSize`); not part of the public API |
+| `tests/` | Regression, accuracy, external-truth and coverage suites |
+
+Because functions live in subfolders, add **all** folders with
+`addpath(genpath(root))`. A plain `addpath(root)` exposes only the core layer and
+causes `Undefined function` errors for aerospace and attitude calls. All CI and
+documentation commands use `genpath`.
+
 ## Design Principle
 
 This toolbox is designed based on the MATLAB's `Mapping` toolbox, and reduces the learning cost for users and the testing cost for developers by ensuring high similarity and readability with the official API.
@@ -56,11 +75,20 @@ Function testing uses a combination of the following two methods
   checked against MATLAB core geodesy reference functions
   (`toolbox/shared/geodesy`) using a WGS84 `oblateSpheroid`. No Mapping Toolbox
   license is required.
+- Independent ground truth for reconstruction (`tests/test_aerospace_truth.m`):
+  20 assertions on the nine reconstructed aerospace functions, built from analytic
+  cardinal angles/rotation matrices and MATLAB core geodesy functions. None of the
+  reconstructed functions or their helper chain is used as a reference, so a pair
+  of mutually consistent but equally wrong implementations cannot pass.
+- Coverage completion (`tests/test_coverage.m`): 20 assertions for the NED family,
+  6-/7-dimensional covariance transforms, quaternion primitives, the normal-radius
+  helper and the remaining aerospace entry points. Together the four suites call
+  every top-level function (74/74, 100% by static call-graph check).
 
 Both entry points are automated in CI (`.github/workflows/ci.yml`). From a shell:
 
-- `matlab -batch "addpath('.'); addpath('tests'); test_regression"`
-- `matlab -batch "addpath('.'); addpath('tests'); accuracy"`
+- `matlab -batch "addpath(genpath('.')); addpath('tests'); test_regression"`
+- `matlab -batch "addpath(genpath('.')); addpath('tests'); accuracy"`
 
 `tests/accuracy.m` is a function returning `[tf, results]`; it raises an error
 when any comparison fails, so a regression can no longer pass silently.
@@ -68,7 +96,8 @@ when any comparison fails, so a regression can no longer pass silently.
 check with tolerance 1e-6. Under that tolerance all 12 comparisons pass with
 relative error below 1e-6, i.e. accuracy better than 99.9999% (the earlier
 "> 96%" figure was a conservative lower bound). The aerospace extension is
-covered only by self-consistency checks, not by external ground truth.
+covered by 20 independent ground-truth assertions in
+`tests/test_aerospace_truth.m`, wired into `tests/test_regression.m` and CI.
 
 ## Function List
 
@@ -159,8 +188,8 @@ result can be trusted as a measurement rather than as a self-consistent demo.
 
 | Tier | Functions | Validation |
 | :-- | :-- | :-- |
-| **Verified** — reference ellipsoid model, coordinate conversions, quaternion/attitude, rotations, units, covariance/error propagation | `refEllipsoid`, all `c*` core conversions, `q*`, `quat_*`, `rotate_*`, `u*`, `cov_*`, `err_*`, `get_*` | Formulas checked against MATLAB core geodesy in `tests/accuracy.m` (asserting, CI-enforced); round-trip assertions in `tests/test_regression.m`; no external ground truth for covariance/error helpers (Jacobian form only) |
-| **Reconstructed** — semantics inferred from the schema; round-trip self-consistency only | `claunch2body`, `claunch2vel`, `cvel2launch`, `unedv2euler`, `rlaunch2vel`, `cant2rfc`, `crfc2ant`, `cant2platform`, `cplatform2ant` | Self-consistency checks in `tests/test_regression.m` only; no independent ground-truth constants. Each source file carries a `STATUS: RECONSTRUCTED` marker on line 2. |
+| **Verified** — reference ellipsoid model, coordinate conversions, quaternion/attitude, rotations, units, covariance/error propagation | `refEllipsoid`, all `c*` core conversions, `q*`, `quat_*`, `rotate_*`, `u*`, `cov_*`, `err_*`, `get_*` | Formulas checked against MATLAB core geodesy in `tests/accuracy.m` (asserting, CI-enforced); round-trip assertions plus independent block-rotation checks for 6-/7-D covariance in `tests/test_regression.m`; 3-D error helpers remain Jacobian-form only |
+| **Reconstructed** — semantics inferred from the schema, then pinned by independent benchmarks | `claunch2body`, `claunch2vel`, `cvel2launch`, `unedv2euler`, `rlaunch2vel`, `cant2rfc`, `crfc2ant`, `cant2platform`, `cplatform2ant` | 20 external ground-truth assertions in `tests/test_aerospace_truth.m` (analytic matrices + MATLAB core geodesy), plus round-trip checks in `tests/test_regression.m`. These pin the *chosen* semantics; they cannot recover the historical original definition. Each source file carries a `STATUS: RECONSTRUCTED` marker on line 2. |
 
 A third group — `cecef2flight`, `cflight2ecef`, `cecef2eci`, `ceci2ecef`,
 `caer2eci`, `ceci2aer`, `cgps2aer`, `look_at_spheroid`, `cen2ar`,
@@ -199,5 +228,8 @@ makes a few explicit assumptions. Review these before relying on the results:
   the code both use `R_x(B_T)`.
 
 All of the above are exercised by round-trip self-checks in
-`tests/test_regression.m` (self-consistency only — no external ground-truth
-constants are asserted).
+`tests/test_regression.m`. In addition, `tests/test_aerospace_truth.m` pins the
+chosen semantics with 20 external benchmarks (analytic rotation matrices and
+MATLAB core geodesy), so the assumptions listed here are now actively enforced
+rather than merely documented. The benchmarks validate the reconstruction, not
+the unavailable historical original.
