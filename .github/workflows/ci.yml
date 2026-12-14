@@ -12,20 +12,26 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up MATLAB
-        uses: mathworks/matlab-action@v2
+        uses: matlab-actions/setup-matlab@v3
         with:
           # Optional toolboxes are auto-skipped by the suite when unavailable;
           # ECI checks run only when the Aerospace Toolbox is present.
           release: latest
 
+      # Public projects are auto-licensed only by the official Run MATLAB
+      # actions, so execute every check through run-command rather than a raw
+      # `matlab -batch` shell call.
       - name: Run regression suite
-        run: |
-          matlab -batch "addpath(genpath(pwd)); addpath(fullfile(pwd,'tests')); test_regression"
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath(genpath(pwd)); addpath(fullfile(pwd,'tests')); test_regression
 
       - name: Accuracy comparison with MATLAB core geodesy
-        run: |
-          matlab -batch "addpath(genpath(pwd)); addpath(fullfile(pwd,'tests')); tf = accuracy(); assert(tf, 'Accuracy comparison failed'); fprintf('Accuracy comparison passed\n')"
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath(genpath(pwd)); addpath(fullfile(pwd,'tests')); tf = accuracy(); assert(tf, 'Accuracy comparison failed'); fprintf('Accuracy comparison passed\n')
 
       - name: Verify package surface
-        run: |
-          matlab -batch "addpath(genpath(pwd)); txt = help('Contents'); assert(~isempty(strfind(txt, 'cgeodetic2ecef')), 'Contents.m missing function index'); fprintf('Contents.m indexes the public API\n')"
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath(genpath(pwd)); txt = help('Contents'); assert(~isempty(strfind(txt, 'cgeodetic2ecef')), 'Contents.m missing function index'); fprintf('Contents.m indexes the public API\n')
