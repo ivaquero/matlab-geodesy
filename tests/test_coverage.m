@@ -119,6 +119,13 @@ function results = test_coverage()
     pGot = claunch2ecef(launch, AT, BT, LT, deg2rad(lat0), deg2rad(lon0), alt0, 'angleUnit', 'radians');
     results = add(results, 'cover claunch2ecef vs independent R + core ECEF', near(pGot, pRef, tolPos));
 
+    % Same physical point in degrees mode. This is the DEFAULT unit and must
+    % agree with the radian truth: the frame-geometry quarter turn is a
+    % constant (90 deg), not pi/2 degrees. Earlier code mixed the radian
+    % literal into the degree sum and was off by ~280 m.
+    pDeg = claunch2ecef(launch, 30, 20, 40, lat0, lon0, alt0, 'angleUnit', 'degrees');
+    results = add(results, 'cover claunch2ecef degrees mode = radian truth', near(pDeg, pRef, tolPos));
+
     % caer2eci: cross-check against the independent cgeodetic2ecef->cecef2eci
     % path; runs only when the Aerospace Toolbox is available.
     if exist('siderealTime', 'file') || exist('siderealTime', 'builtin')

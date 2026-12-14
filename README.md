@@ -151,9 +151,10 @@ In the toolbox, the function calling syntax is as follows (all 12 signatures ver
 
 ### Aerospace extension functions
 
-All functions below live in the toolbox root and are available once the
-repository root is on the MATLAB path. Signatures and argument conventions are
-documented in each function's header comment.
+Functions below live in the `aerospace/` and `attitude/` subfolders and are
+available once all folders are on the MATLAB path (`addpath(genpath(root))`).
+Signatures and argument conventions are documented in each function's header
+comment.
 
 - Quaternion and attitude: `qangle2quat`, `qangle2rot`, `qeuler2rot`,
   `qquat2euler`, `qquat2rot`, `qrot2euler`, `qrot2quat`, `quat_conj`, `quat_prod`
@@ -223,9 +224,13 @@ makes a few explicit assumptions. Review these before relying on the results:
   treat the platform frame as the ENU reference frame, because no separate
   platform-frame rotation exists in the schema; the reference `az0` / `elev0` /
   `rslant0` therefore do not affect the platform result.
-- `claunch2ecef` was already runnable and is confirmed correct; note the schema's
-  Ground→ECEF edge mislabels the middle term as `R_z(B_T)` — the inverse edge and
-  the code both use `R_x(B_T)`.
+- `claunch2ecef` was already runnable. A unit-mixing defect in the default
+  `'degrees'` path (a radian `pi/2` constant added to degree-valued inputs,
+  causing a ~280 m offset) has been fixed: the quarter-turn constant is now
+  expressed in the active angle unit before conversion. Both `'degrees'` and
+  `'radians'` paths are verified against the same independent ECEF ground truth
+  in `tests/test_coverage.m`. Note the schema's Ground→ECEF edge mislabels the
+  middle term as `R_z(B_T)` — the inverse edge and the code both use `R_x(B_T)`.
 
 All of the above are exercised by round-trip self-checks in
 `tests/test_regression.m`. In addition, `tests/test_aerospace_truth.m` pins the

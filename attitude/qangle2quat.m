@@ -15,7 +15,7 @@ function quat = qangle2quat(axis, angle)
     [n, ~] = size(axis);              % axis has 3 columns
 
     angle = angle(:);                 % column (k, 1)
-    if numel(angle) == 1 && n > 1
+    if isscalar(angle) && n > 1
         angle = repmat(angle, n, 1);
     end
 

@@ -15,7 +15,7 @@ function rot = qangle2rot(axis, angle)
     [n, ~] = size(axis);              % axis has 3 columns
 
     angle = angle(:).';               % row (1, n) for third-dim layout
-    if numel(angle) == 1 && n > 1
+    if isscalar(angle) && n > 1
         angle = repmat(angle, 1, n);
     end
 
